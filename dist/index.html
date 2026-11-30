@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e32">
+  <meta name="description" content="HUNTER — проект мониторинга выгодных предложений видеокарт, MacBook и игровых консолей на Avito и OLX.">
+  <title>HUNTER — техника по делу</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/golos.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#catalog">Перейти к каталогу</a>
+<header class="header wrap">
+  <a class="brand" href="#" aria-label="HUNTER — на главную"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3h8v8H3zM19 3h8v8h-8zM3 19h8v8H3zM19 19h8v8h-8z"/><path d="M11 11h8v8h-8z"/></svg>HUNTER<span class="brand-note">ТЕХНИКА ПО ДЕЛУ</span></a>
+  <nav aria-label="Основное меню"><a href="#catalog">Каталог</a><a href="#method">Как отбираем</a><a href="#project">О проекте</a></nav>
+  <button class="saved-nav" id="saved-nav" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>Избранное <span id="saved-count">0</span></button>
+</header>
+<main>
+  <section class="intro wrap" aria-labelledby="intro-title">
+    <h1 id="intro-title">Хорошая техника.<br><span>Разумная цена.</span></h1>
+    <div class="intro-copy"><p>Видеокарты, MacBook и консоли.<br>Собираем предложения с Avito и OLX,<br>чтобы интересное было проще заметить.</p><a class="button" href="#catalog">Смотреть предложения</a></div>
+  </section>
+  <div class="demo wrap"><span class="demo-tag">ДЕМО</span><p>Вы смотрите примеры. Объявления и цены вымышлены; живые данные пока не подключены.</p><a href="#project">Об устройстве проекта</a></div>
+  <section class="featured wrap" aria-labelledby="featured-title">
+    <div class="featured-photo"><img src="assets/macbook.jpg" width="1000" height="667" fetchpriority="high" alt="Крупный план ноутбука — иллюстрация категории MacBook"><span class="photo-caption">MACBOOK / ИЛЛЮСТРАТИВНОЕ ФОТО</span></div>
+    <div class="featured-ledger"><span class="offer-label">Пример предложения</span><h2 id="featured-title">MacBook Pro 14″</h2><p class="configuration">M1 Pro / 16 ГБ / 512 ГБ</p><div class="featured-price">365 000 <span>₸</span></div><dl><div><dt>Площадка</dt><dd>OLX · Алматы</dd></div><div><dt>Состояние</dt><dd>Б/у</dd></div><div><dt>Порог поиска</dt><dd>390 000 ₸</dd></div></dl><p class="price-note">На 25 000 ₸ ниже порога поиска.<br>Цена — пример, не оценка рынка.</p><a class="text-link" href="#catalog">Все MacBook в каталоге</a></div>
+  </section>
+  <section class="catalog wrap" id="catalog" aria-labelledby="catalog-title">
+    <div class="section-heading"><h2 id="catalog-title">Предложения</h2><p>Три категории. Две площадки. Один каталог.</p></div>
+    <div class="catalog-toolbar"><div class="tabs" role="group" aria-label="Категория техники"><button data-category="all" aria-pressed="true">Вся техника <span>8</span></button><button data-category="gpu" aria-pressed="false">Видеокарты</button><button data-category="mac" aria-pressed="false">MacBook</button><button data-category="console" aria-pressed="false">Консоли</button></div><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">Поиск по модели</span><input id="search" type="search" placeholder="Найти модель" autocomplete="off"></label></div>
+    <div class="catalog-body"><aside class="filters" aria-label="Фильтры предложений"><div class="filter-heading"><h3>Фильтры</h3><button id="reset" class="reset">Сбросить</button></div><fieldset><legend>Площадка и город</legend><label><input type="checkbox" name="source" value="avito" checked> Avito · Москва <span>₽</span></label><label><input type="checkbox" name="source" value="olx" checked> OLX · Алматы <span>₸</span></label></fieldset><fieldset><legend>Состояние</legend><label><input type="checkbox" name="condition" value="used" checked> Б/у</label><label><input type="checkbox" name="condition" value="new" checked> Новое</label></fieldset><label class="select-label" for="budget">Бюджет</label><select id="budget"><option value="all">Без ограничения</option><option value="100000">До 100 000</option><option value="200000">До 200 000</option><option value="400000">До 400 000</option></select><p class="filter-note">Лимит применяется в валюте объявления. Рубли и тенге не пересчитываются.</p><label class="only-saved"><input id="only-saved" type="checkbox"> Только избранное</label><div class="filter-foot">Покупка проходит на площадке.<br>HUNTER не принимает оплату.</div></aside>
+    <div class="results"><div class="results-heading"><p id="result-count" role="status" aria-live="polite"></p><label for="sort" class="sr-only">Сортировка предложений</label><select id="sort"><option value="recommended">Сначала по подборке</option><option value="price-asc">По цене внутри валюты</option><option value="name">По названию</option></select></div><div id="listings"></div><div id="empty" class="empty" hidden><h3>Подходящих предложений нет</h3><p>Попробуйте другую модель или сбросьте фильтры.</p><button class="button" id="empty-reset">Сбросить фильтры</button></div><p class="catalog-disclaimer">Все предложения демонстрационные. Фотографии показывают категорию техники, а не конкретный товар.</p></div></div>
+  </section>
+  <section class="method" id="method" aria-labelledby="method-title"><div class="wrap method-inner"><div><h2 id="method-title">Меньше шума.<br>Больше смысла.</h2><p class="method-intro">Низкая цена — только начало.<br>Мониторы учитывают модель, состояние<br>и содержание объявления.</p></div><div class="method-list"><article><h3>Сначала — точная модель</h3><p>Отделяем нужную технику от аксессуаров, запчастей, услуг и неподходящих конфигураций.</p></article><article><h3>Затем — цена и контекст</h3><p>Видеокарты сравниваем с закупочными порогами, MacBook — с похожими конфигурациями. Для консолей учитываем заданный бюджет.</p></article><article><h3>После — история и уведомление</h3><p>Храним наблюдения, отсеиваем повторы и отправляем подходящие предложения в Telegram. Оценка помогает выбрать, но не заменяет проверку продавца.</p></article></div></div></section>
+  <section class="project wrap" id="project" aria-labelledby="project-title"><div class="section-heading"><h2 id="project-title">За каталогом — код.</h2><p>Три самостоятельных монитора<br>и общий подход к поиску.</p></div><div class="project-layout"><div class="project-copy"><p>HUNTER объединяет идею проектов Avito GPU Hunter, OLX Mac Hunter и OLX Console Monitor: находить объявления по понятным критериям и сохранять историю предложений.</p><p>Исходный код хранится в закрытом репозитории GitHub. Для работы сервиса используется Railway. Ключи API и токены остаются на сервере.</p><p class="integration-note">Эта версия сайта показывает демонстрационный каталог. Подключение к данным работающих мониторов — отдельный этап.</p></div><dl class="stack"><div><dt>API и сбор данных</dt><dd>ReefAPI для Avito; отдельный сборщик OLX</dd></div><div><dt>Обработка</dt><dd>Python · фильтрация и оценка предложений</dd></div><div><dt>История</dt><dd>SQLite · наблюдения и изменения цен</dd></div><div><dt>Уведомления</dt><dd>Telegram Bot API</dd></div><div><dt>Код и размещение</dt><dd>GitHub · закрытый репозиторий / Railway</dd></div></dl></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#">HUNTER</a><p>Замечать выгодное. Выбирать осознанно.</p><a href="#catalog">Вернуться к каталогу</a></div><div class="wrap footer-bottom"><span>Проект мониторинга техники</span><span>Avito · Москва / OLX · Алматы</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
