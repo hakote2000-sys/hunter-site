@@ -11,9 +11,3 @@ function updateLab(){
  verdict.dataset.status=status;document.getElementById('verdict-title').textContent=title;document.getElementById('verdict-copy').textContent=copy;
 }
 labPrice.addEventListener('input',updateLab);updateLab();
-document.getElementById('copy-speech').addEventListener('click',async()=>{
- const text=[...document.querySelectorAll('#speech p')].map(p=>p.textContent).join('\n\n');
- const status=document.getElementById('copy-status');
- try{await navigator.clipboard.writeText(text);status.textContent='Текст скопирован. Можно отправить его на телефон.';}
- catch{document.querySelector('.speech-details').open=true;status.textContent='Автоматическое копирование недоступно. Выделите текст ниже или скачайте .txt.';}
-});
